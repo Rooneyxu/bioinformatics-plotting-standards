@@ -2,7 +2,7 @@
 
 面向 **生物信息学与计算方法学单图、简单多 panel（2–4）与 SVG 科研示意图素材** 的出版与学位论文级绘图 Agent Skill，适用于 Cursor、Claude Code、Codex 等支持 `SKILL.md` 的 Agent 环境。
 
-涵盖常规生信图（火山图、热图、UMAP/t-SNE、violin、dotplot、spatial、Manhattan）以及 **19 类高信息密度进阶图型**（云雨图、配对哑铃图、山脊图、排序棒棒糖图、异构混合相关矩阵、Funkyheatmap、UpSet、桑基冲积图、SHAP 蜂群图，以及 *AlphaEnzyme* 风格的热图+箱线+胜率三联图、配对差值森林图、四象限 OOD 分层图、瀑布图+内嵌表等）。
+涵盖常规生信图（火山图、热图、UMAP/t-SNE、violin、dotplot、spatial、Manhattan）以及 **21 类高信息密度进阶图型**（云雨图、配对哑铃图、山脊图、排序棒棒糖图、异构混合相关矩阵、Funkyheatmap、UpSet、桑基冲积图、SHAP 蜂群图、分面降噪堆叠组成图、发散着色 Hub 模块网络图，以及 *AlphaEnzyme* 风格的热图+箱线+胜率三联图、配对差值森林图、四象限 OOD 分层图、瀑布图+内嵌表等）。
 
 ---
 
@@ -20,7 +20,7 @@
 
 ## 核心特性
 
-1. **19 类高表现力图型智能选型**（`references/chart-selection.md`）
+1. **21 类高表现力图型智能选型**（`references/chart-selection.md`）
    - 融合 [From Data to Viz](https://www.data-to-viz.com/) 数据形态决策树与 *Nature Methods* / *AlphaEnzyme* 实战范式；当用户未锁死基础图型时，主动匹配信息密度更高的可视化，告别一味画普通箱线图和色块热图。
 2. **多套出版级即用色板（Python 模块化封装）**
    - **`scripts/alphaenzyme_colors.py`**：80% 钢青蓝 + 15% 暖杏沙 + 5% 焦糖橙法则，内置 Fig 2c/2d（4–5 方法柱/箱/小提琴）、Fig 2e（全冷灰阶梯 + 唯一主角钢蓝）、Fig 3f 单向钢青蓝热图色带；
@@ -41,7 +41,7 @@
 
 | 任务需求 | 推荐工具 / Skill | 说明 |
 |------|------|------|
-| 单张生信数据图、简单 2–4 panel 组合 | **本 Skill** | Python（默认）/ R 双后端，含 19 类图型选型与 `qc.py` |
+| 单张生信数据图、简单 2–4 panel 组合 | **本 Skill** | Python（默认）/ R 双后端，含 21 类图型选型与 `qc.py` |
 | 复杂投稿多面板大组图、Hero Panel、对齐与碰撞审计 | [`nature-figure`](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-figure) | 完整 Figure Contract、1.5 pt 轴框对齐门、PDF 碰撞检测 |
 | **可编辑矢量模型架构图 / 方法总览图 / 数据清洗流程图（SVG/PDF/PPTX）** | [**`FigGenie-paper-diagram-skill`**](https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill) + 本 Skill `svg-schematic-style.md` & `fetch_icon.py` | **强烈推荐组合**：`FigGenie` 负责 3,600+ 顶会布局范例、真实字宽测量、无头浏览器几何 Lint 与原生 PPTX 导出；本 Skill 提供 AlphaEnzyme 视觉规范与 Lucide/Bioicons 图标库 |
 | 强艺术化生物机制插画 / 概念图形摘要灵感 | Agent 的 **GenerateImage** | 适合立体细胞/器官草图或概念海报，不用于定量数据图 |
@@ -121,10 +121,10 @@ pip install matplotlib seaborn pillow pandas numpy pymupdf lxml adjustText
 
 ```text
 bioinformatics-plotting-standards/
-├── SKILL.md                     # Agent 主规范（含触发描述、19 类图型选型门与三档排版路由）
+├── SKILL.md                     # Agent 主规范（含触发描述、21 类图型选型门与三档排版路由）
 ├── references/                  # 模块化参考文档
 │   ├── thesis-format.md         # 学位论文扁平 7.5pt 统一字号、大写 A/B/C/D 与细节规范
-│   ├── chart-selection.md       # 19 类进阶生信与方法学图型选型指南（含 AlphaEnzyme 6 类实战组合图）
+│   ├── chart-selection.md       # 21 类进阶生信与方法学图型选型指南（含 AlphaEnzyme 6 类组合图、堆叠组成与 Hub 网络）
 │   ├── svg-schematic-style.md   # SVG 模型/流程示意图规范（AlphaEnzyme Fig 1c/2b）与图标库用法
 │   ├── color_schemes.md         # AlphaEnzyme 钢蓝–暖杏 / Nature AD2024 / Li Lab / NMI Pastel 色板
 │   ├── export-policy.md         # thesis / publication / communication 三档导出策略

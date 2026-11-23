@@ -85,6 +85,8 @@ description: "生物信息学出版与学位论文级数据可视化：火山图
 | 算法精度 vs 耗时/显存的可扩展性权衡 | **帕累托前沿气泡图（Pareto Frontier Bubble）** | 分开的精度柱图 + 时间柱图 |
 | $\ge 4$ 个基因集/检出集的交集结构 | **UpSet Plot**（可叠定量属性子面板） | 四叶/五叶韦恩图 |
 | 聚类簇对应、标签重分配、跨层生物学映射 | **冲积图 / 桑基图（Alluvial / Sankey）**；对称共定位用 **弦图（Chord）** | 混淆矩阵色块 |
+| 多条件/多样本相对组成比例（细胞类型/亚细胞/菌群占比） | **分面 100% 堆叠组成条形图 + 降噪灰阶**（Other/Unclassified 置灰，仅核心类着色） | 杂乱彩虹堆叠柱 / 多张饼图 |
+| 共现/互作模块与核心 Hub 节点（6–20 节点） | **发散着色共现网络图 + Hub 粗黑框 + 模块半透明光晕**（节点色=效应量，边宽=`\|rho\|`） | 纯色圆点毛线球网络 |
 | 机器学习/多模态特征重要性与正负作用方向 | **SHAP 蜂群图（Beeswarm Plot）** | 平均值特征重要性柱图 |
 
 3. **确定目标档位（Format Tier）**：按 [export-policy.md](references/export-policy.md) 路由：
@@ -328,7 +330,7 @@ ggsave("figure.svg", p, width = 4.20, height = 2.80, units = "in")
 |---|---|
 | [references/thesis-format.md](references/thesis-format.md) | **北大学位论文 1:1 版心宽度、扁平 7.5pt 统一字号与大写 A/B/C/D 规范（近期默认）** |
 | [references/when-to-plot.md](references/when-to-plot.md) | 何时出图、GenerateImage 路由、与 nature-figure 边界 |
-| [references/chart-selection.md](references/chart-selection.md) | **19 类进阶图型选型与避坑指南**（含云雨图、哑铃图、山脊图、异构相关矩阵、Funkyheatmap、UpSet、桑基图、SHAP，及 AlphaEnzyme 6 类实战组合图） |
+| [references/chart-selection.md](references/chart-selection.md) | **21 类进阶图型选型与避坑指南**（含云雨图、哑铃图、山脊图、异构相关矩阵、Funkyheatmap、UpSet、桑基图、SHAP、AlphaEnzyme 6 类组合图，以及降噪堆叠组成图与 Hub 模块网络图） |
 | [references/svg-schematic-style.md](references/svg-schematic-style.md) | **SVG 模型架构图与数据流程示意图风格指南 + 图标库工具**（AlphaEnzyme Fig 1c/2b 风格 + `scripts/fetch_icon.py` 调用 Iconify/Bioicons） |
 | [references/backend-selection.md](references/backend-selection.md) | Python/R 门禁与互斥规则 |
 | [references/export-policy.md](references/export-policy.md) | `thesis` / `publication` / `communication` 三档分层导出 |
