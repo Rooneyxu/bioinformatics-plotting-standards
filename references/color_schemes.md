@@ -221,8 +221,10 @@ ggplot(df, aes(x = gene, y = expression, fill = group)) +
 
 | 场景 | 推荐 |
 |---|---|
-| 2–3 组简单对比 | Nature 三色或 Li Lab triple |
+| 2–3 组简单对比 | Nature 三色、Li Lab triple 或 **Nature Photonics 雾蓝–烟粉双色（`#A5AAC5` / `#D9A7AB`）** |
 | **小提琴+箱线叠画（Li Lab）** | pair / triple；见 [violin-boxplot.md](violin-boxplot.md) |
+| **多梯度/多浓度叠加曲线或面积图** | **Nature Photonics 2026 雾蓝 5 阶 / 烟粉 5 阶**（`NPHOT_BLUE_RAMP` / `NPHOT_ROSE_RAMP`） |
+| **4–7 组柔和生医分类对比 / 细胞机制图** | **Nature Reviews Microbiology 2023 七色双阶板**（每色自带主色+浅填充，`NRM_2023_PAIRS`） |
 | **4–5 组方法对比柱图 / 箱线图 / 小提琴图（推荐）** | **AlphaEnzyme Fig 2c/2d（3 冷灰 + 1 暖沙 `#DBAE74` + 1 主角钢蓝 `#316F98`）** |
 | **5–8 组方法学 Benchmark 柱图 / 箱线图（极简克制）** | **AlphaEnzyme Fig 2e（全冷灰渐变阶梯 + 唯一主角钢蓝 `#2C6C9B`）** 或 NMI Pastel |
 | **UMAP / 多细胞亚群（含棕）** | **Nature AD2024 定性色** `qualitative_palette()` |
@@ -283,6 +285,53 @@ palette = get_mono_hero_palette(n_methods=6, hero_last=True)
 
 # 3) Fig 3f 风格单向钢青蓝热图
 sns.heatmap(corr_df, cmap=get_alphaenzyme_blue_cmap(), vmin=0, vmax=1)
+```
+
+---
+
+## Nature Photonics 2026 雾蓝–烟粉双色阶（Dusty Blue–Rose）
+
+源自 Yang et al., *Nature Photonics* 2026, 20(2): 232–240，封装于 `scripts/journal_palettes.py`。整体走**极简莫兰迪灰蓝与烟粉**的淡雅高级路线，特别适合**两组方案的成对对比（密度叠画、双轴柱状图、机制对比卡片）**以及**多浓度 / 多阈值 5 阶叠加面积图与曲线图**。
+
+| 角色 | 5 阶色带 / 核心 Hex | 适用场景 |
+|---|---|---|
+| **代表对撞色（标牌色）** | 雾蓝 `#B6CAE7` (`RGB 182,202,231`) vs 烟粉 `#E7CACC` (`RGB 231,202,204`) | 顶部标题条、卡片徽章、高亮标注 |
+| **雾蓝 5 阶（`NPHOT_BLUE_RAMP`）** | `#DEEBFB → #B6CAE7 → #9EA4C0 → #526992 → #3D5686` | 蓝系多梯度曲线/面积图（对照组或模态 A） |
+| **烟粉 5 阶（`NPHOT_ROSE_RAMP`）** | `#F9EDED → #F7DFE1 → #E7CACC → #E6A9AD → #C98488` | 粉系多梯度曲线/面积图（实验组或模态 B） |
+| **成对柱图/密度主色** | 雾蓝 `#A5AAC5` vs 烟粉 `#D9A7AB`（深强调 `#3D5686` / `#B36B70`） | 重叠核密度分布、成对柱图、双 Y 轴对比 |
+| **极淡背景分区底色** | 冷雾底 `#E2E4EA` / 淡粉白 `#FBF4F4` | 示意图区域底衬 |
+
+```python
+from scripts.journal_palettes import (
+    NPHOT_BLUE_RAMP, NPHOT_ROSE_RAMP, NPHOT_DUSTY_PAIR,
+    get_nphot_blue_cmap, get_nphot_rose_cmap, get_nphot_diverging_cmap,
+)
+
+# 雾蓝 ↔ 烟粉低饱和发散热图
+sns.heatmap(mat, cmap=get_nphot_diverging_cmap(), center=0)
+```
+
+---
+
+## Nature Reviews Microbiology 2023 生医机制 7 色双阶板
+
+源自 *Nature Reviews Microbiology* (2023)，封装于 `scripts/journal_palettes.py`。最大特点是**每个色相均成对提供「主色/描边 + 同色系通透浅填充」**，非常契合**细胞/亚细胞机制图、通路 SVG、小提琴/云雨图（浅色填本体、主色画边框与中位线）以及 4–7 组明快分类对比**。
+
+| 颜色名称 | 主色 / 描边 (`main`) | 浅色填充 (`tint`) | 典型生医语义参考 |
+|---|---|---|---|
+| **晴空蓝** (`sky_blue`) | `#6CA3D4` | `#B4D4ED` | 常态细胞、胞质/核膜、基准群落 |
+| **兰花紫** (`orchid`) | `#BF95C1` | `#E0CDE3` | 细菌、RNA 颗粒/囊泡、次亚群 |
+| **薄荷青** (`mint_teal`) | `#61C1BF` | `#B0E1DE` | 过渡态、线粒体/细胞器、代谢转换 |
+| **深海蓝** (`cerulean`) | `#0074B3` | `#7FBADA` | 核心转运通道、关键蛋白/主角方法 |
+| **嫩芽绿** (`sage_green`) | `#A5D395` | `#D4E8CB` | 抑炎/稳态、细胞质区室、对照组 |
+| **暖麦黄** (`honey`) | `#EDD283` | `#F5EAC3` | 凝聚体液滴、生物膜、微环境富集 |
+| **柔珊瑚红** (`coral_rose`) | `#E1807E` | `#F1BFBE` | 激活/炎症信号、修饰位点、显著上调 |
+
+```python
+from scripts.journal_palettes import NRM_2023_PAIRS, NRM_2023_MAIN, NRM_2023_TINT, get_nrm_palette
+
+# 分类数据图取前 5 色；小提琴/箱线图可同时用 NRM_2023_TINT 填充 + NRM_2023_MAIN 描边
+palette = get_nrm_palette(5, tone="main")
 ```
 
 ---
@@ -581,6 +630,8 @@ def simulate_colorblind(rgb, cvd_type='deuteranomaly'):
 | 单向相关 / AUC / R² 热图 | **AlphaEnzyme 钢青蓝** | `get_alphaenzyme_blue_cmap()` |
 | 4–5 方法箱线/小提琴/柱图 | **AlphaEnzyme Fig 2c/2d** | `ALPHAENZYME_FIG2C_BARS` / `FIG2D_VIOLIN_FILLS` |
 | 5–8 方法基准对比（单主角） | **AlphaEnzyme Fig 2e** | `get_mono_hero_palette(n)` |
+| 成对多梯度曲线 / 低饱和蓝粉对比 | **Nature Photonics 2026 雾蓝–烟粉** | `NPHOT_BLUE_RAMP` / `NPHOT_ROSE_RAMP` / `get_nphot_diverging_cmap()` |
+| 4–7 组通透分类 / 细胞机制双阶填色 | **Nature Reviews 2023 七色双阶** | `NRM_2023_PAIRS` / `get_nrm_palette(n)` |
 | Fold-change（红蓝语义） | RdBu_r | `cmap='RdBu_r', center=0` |
 | UMAP / 多 cluster | Nature AD2024 定性 | `qualitative_palette(n)` |
 | 分类计数条 | 顺序紫 | `NATURE_SEQ_PURPLE` |

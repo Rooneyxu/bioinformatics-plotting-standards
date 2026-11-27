@@ -143,10 +143,12 @@ ax.tick_params(axis="both", labelsize=7)
 
 ### 4. 选择配色方案
 
-- **序列数据**：`plasma` / `plasma_r`（表达/空间强度）；**单向相关/AUC 热图**优先备选 **AlphaEnzyme 钢青蓝**（`get_alphaenzyme_blue_cmap()`）
-- **发散数据**：**Nature AD2024 紫–绿**（默认）；`RdBu_r` 仅当红蓝语义必要；冷暖高级备选 **AlphaEnzyme 钢蓝–暖杏发散**
+> **主动配色提醒**：当用户**未指定配色**时，不要退回 matplotlib/ggplot2 默认色——按下方场景直接匹配本 Skill 内置的出版级色板；在**建议出图**或开始绘制**正式论文/毕业论文图**前，可简短列出 **2–3 套最贴合当前图型的内置备选色板**（如 *AlphaEnzyme 钢蓝–暖杏*、*Nature AD2024 紫–绿/含棕*、*Nature Photonics 雾蓝–烟粉*、*Nature Reviews 2023 七色双阶*、*Li Lab pair/triple*、*NMI Pastel*）供用户挑选或确认。
+
+- **序列数据**：`plasma` / `plasma_r`（表达/空间强度）；**单向相关/AUC 热图**优先备选 **AlphaEnzyme 钢青蓝**（`get_alphaenzyme_blue_cmap()`）；**多浓度/多阈值 5 阶叠加曲线**可用 **Nature Photonics 雾蓝/烟粉 5 阶**（`NPHOT_BLUE_RAMP` / `NPHOT_ROSE_RAMP`）
+- **发散数据**：**Nature AD2024 紫–绿**（默认）；`RdBu_r` 仅当红蓝语义必要；冷暖备选 **AlphaEnzyme 钢蓝–暖杏发散** 或 **Nature Photonics 雾蓝–烟粉发散**
 - **UMAP / 多 cluster**：Nature AD2024 定性色（含棕 `#8C564B`）
-- **方法对比（柱图 / 箱线图 / 小提琴图）**：优先主动推荐 **AlphaEnzyme 钢蓝–暖杏（80/15/5 法则）**——4–5 组用 **Fig 2c/2d**（3 冷灰 + 1 暖沙 `#DBAE74` + 1 主角钢蓝 `#316F98`），5–8 组单主角用 **Fig 2e**（全冷灰阶梯 + 唯一主角钢蓝 `#2C6C9B`），备选 **NMI Pastel**
+- **方法对比（柱图 / 箱线图 / 小提琴图）**：优先主动推荐 **AlphaEnzyme 钢蓝–暖杏（80/15/5 法则）**——4–5 组用 **Fig 2c/2d**（3 冷灰 + 1 暖沙 `#DBAE74` + 1 主角钢蓝 `#316F98`），5–8 组单主角用 **Fig 2e**（全冷灰阶梯 + 唯一主角钢蓝 `#2C6C9B`）；柔和双组对比可选 **Nature Photonics 雾蓝–烟粉**，4–7 组明快生医分类/细胞机制图可选 **Nature Reviews 2023 七色双阶板**（`NRM_2023_PAIRS`），备选 **NMI Pastel**
 - **小提琴+箱线叠画（2–3 组表达对比）**：Li Lab `pair` / `triple`
 - **避免**：jet、rainbow、红绿组合
 
@@ -334,7 +336,7 @@ ggsave("figure.svg", p, width = 4.20, height = 2.80, units = "in")
 | [references/svg-schematic-style.md](references/svg-schematic-style.md) | **SVG 模型架构图与数据流程示意图风格指南 + 图标库工具**（AlphaEnzyme Fig 1c/2b 风格 + `scripts/fetch_icon.py` 调用 Iconify/Bioicons） |
 | [references/backend-selection.md](references/backend-selection.md) | Python/R 门禁与互斥规则 |
 | [references/export-policy.md](references/export-policy.md) | `thesis` / `publication` / `communication` 三档分层导出 |
-| [references/color_schemes.md](references/color_schemes.md) | 序列/发散/Nature AD2024/Li Lab/NMI Pastel/**AlphaEnzyme 钢蓝–暖杏（80/15/5 & Fig 2c/2d/2e）** |
+| [references/color_schemes.md](references/color_schemes.md) | 序列/发散/Nature AD2024/Li Lab/NMI Pastel/**AlphaEnzyme 钢蓝–暖杏**/**Nature Photonics 雾蓝–烟粉**/**Nature Reviews 七色双阶** |
 | [references/violin-boxplot.md](references/violin-boxplot.md) | 小提琴+箱线叠画（matplotlib 推荐、配色、参数） |
 | [references/heatmap-annotation.md](references/heatmap-annotation.md) | 热图列分组注释（GridSpec 分轴，避免底栏叠字） |
 | [references/journal_requirements.md](references/journal_requirements.md) | Nature/Cell/Science 尺寸与字体 |
