@@ -24,7 +24,7 @@
    - 融合 [From Data to Viz](https://www.data-to-viz.com/) 数据形态决策树与 *Nature Methods* / *AlphaEnzyme* 实战范式；当用户未锁死基础图型时，主动匹配信息密度更高的可视化，告别一味画普通箱线图和色块热图。
 2. **多套出版级即用色板（Python 模块化封装）**
    - **`scripts/alphaenzyme_colors.py`**：80% 钢青蓝 + 15% 暖杏沙 + 5% 焦糖橙法则，内置 Fig 2c/2d（4–5 方法柱/箱/小提琴）、Fig 2e（全冷灰阶梯 + 唯一主角钢蓝）、Fig 3f 单向钢青蓝热图色带；
-   - **`scripts/journal_palettes.py`**：*Nature Photonics* 2026 雾蓝–烟粉双 5 阶渐变（`#B6CAE7` / `#E7CACC`）与 *Nature Reviews Microbiology* 2023 生医机制 7 色双阶板（每色自带主色描边 + 通透浅填充）；
+   - **`scripts/journal_palettes.py`**：*Nature Photonics* 2026 雾蓝–烟粉双 5 阶渐变（`#B6CAE7` / `#E7CACC`）、*Nature Reviews Microbiology* 2023 生医机制 7 色双阶板，以及 *Cell* 2026（Klobučar 等）柔草绿–樱花粉–暖灰三组对比板（含色盲增强版与显著性单向色带）；
    - **`scripts/nature_ad2024_colors.py`**：Nature AD2024 紫–绿发散热图、顺序紫、含棕色系的 11 色 UMAP 定性板；
    - **`scripts/violin_boxplot.py`** & **`NMI Pastel`**：Li Lab `pair`/`triple` 叠画配色与低饱和方法族色板。
 3. **三档排版与导出策略 + 自动质检**（`references/export-policy.md`、`references/thesis-format.md`）
@@ -138,7 +138,7 @@ bioinformatics-plotting-standards/
 ├── scripts/
 │   ├── thesis_style.py          # 学位论文扁平 7.5pt 样式、大写面板字母与斜体 p 辅助模块
 │   ├── alphaenzyme_colors.py    # AlphaEnzyme 钢蓝–暖杏色板（80/15/5 & Fig 2c/2d/2e）
-│   ├── journal_palettes.py      # Nature Photonics 2026 雾蓝–烟粉双色阶 & Nature Reviews 2023 七色双阶板
+│   ├── journal_palettes.py      # Nature Photonics 雾蓝烟粉、Nature Reviews 七色双阶、Cell 2026 柔绿樱粉灰
 │   ├── fetch_icon.py            # Iconify & Bioicons (含 Servier) SVG 检索/清洗/改色/内联工具
 │   ├── qc.py                    # 出图后 DPI / 格式 / PDF 字号(<=10.5pt) / 面板字母一致性检查
 │   ├── violin_boxplot.py        # Li Lab 小提琴+箱线

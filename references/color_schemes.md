@@ -221,7 +221,7 @@ ggplot(df, aes(x = gene, y = expression, fill = group)) +
 
 | 场景 | 推荐 |
 |---|---|
-| 2–3 组简单对比 | Nature 三色、Li Lab triple 或 **Nature Photonics 雾蓝–烟粉双色（`#A5AAC5` / `#D9A7AB`）** |
+| 2–3 组简单对比 | Nature 三色、Li Lab triple、**Nature Photonics 雾蓝–烟粉（`#A5AAC5` / `#D9A7AB`）** 或 **Cell 2026 柔绿–樱粉–灰（`get_cell2026_pair()`）** |
 | **小提琴+箱线叠画（Li Lab）** | pair / triple；见 [violin-boxplot.md](violin-boxplot.md) |
 | **多梯度/多浓度叠加曲线或面积图** | **Nature Photonics 2026 雾蓝 5 阶 / 烟粉 5 阶**（`NPHOT_BLUE_RAMP` / `NPHOT_ROSE_RAMP`） |
 | **4–7 组柔和生医分类对比 / 细胞机制图** | **Nature Reviews Microbiology 2023 七色双阶板**（每色自带主色+浅填充，`NRM_2023_PAIRS`） |
@@ -332,6 +332,31 @@ from scripts.journal_palettes import NRM_2023_PAIRS, NRM_2023_MAIN, NRM_2023_TIN
 
 # 分类数据图取前 5 色；小提琴/箱线图可同时用 NRM_2023_TINT 填充 + NRM_2023_MAIN 描边
 palette = get_nrm_palette(5, tone="main")
+```
+
+---
+
+## Cell 2026 柔草绿–樱花粉–暖灰三组对比板（Klobučar et al., Fig. 5）
+
+源自 Klobučar et al., *Cell* 2026（*Integrative profiling of condensation-prone RNAs during early development*, Fig. 5），封装于 `scripts/journal_palettes.py`。专为 **「2 个核心亚群（如 C-rich vs A/U-rich）+ 1 个阴性对照灰（non-smOOPs）」** 的多面板联动设计，清新柔和，且配套 Panel C/F 的「灰 $\rightarrow$ 绿/粉」单向显著性渐变色带。
+
+| 语义角色 | 原版马卡龙 (`safe=False`) | **增强色盲/灰度版（默认 `safe=True`）** | 浅填充 (`tint`) | 高显著性深色 (`deep`) |
+|---|---|---|---|---|
+| **组 1（柔草绿）** | `#A5C89D` | **`#6FB068`** | `#DCEBD7` | `#6BB262` / `#4E8F49` |
+| **组 2（樱花粉）** | `#EDB5D5` | **`#D67CB0`** | `#F4DCEC` | `#DF7AB5` / `#B5538D` |
+| **阴性对照（灰）** | `#C7C1C1` | **`#DCDCDC`** | `#EAEAEA` | `#706E6D` / `#666666` |
+
+> **使用注意**：适合柱状图、箱线图、密度图、棒棒糖图与分行 GO 气泡图（元素本身有固定位置/标签辅助）；若画大面积混叠散点（如 UMAP），请叠加不同 Marker 形状或改用 `Nature AD2024` / `AlphaEnzyme`。
+
+```python
+from scripts.journal_palettes import (
+    get_cell2026_pair,
+    get_cell2026_green_sig_cmap,
+    get_cell2026_pink_sig_cmap,
+)
+
+pal = get_cell2026_pair(safe=True)  # 传 safe=False 取 Cell 2026 原图马卡龙色
+colors = [pal["gray_main"], pal["green_main"], pal["pink_main"]]
 ```
 
 ---
@@ -632,6 +657,7 @@ def simulate_colorblind(rgb, cvd_type='deuteranomaly'):
 | 5–8 方法基准对比（单主角） | **AlphaEnzyme Fig 2e** | `get_mono_hero_palette(n)` |
 | 成对多梯度曲线 / 低饱和蓝粉对比 | **Nature Photonics 2026 雾蓝–烟粉** | `NPHOT_BLUE_RAMP` / `NPHOT_ROSE_RAMP` / `get_nphot_diverging_cmap()` |
 | 4–7 组通透分类 / 细胞机制双阶填色 | **Nature Reviews 2023 七色双阶** | `NRM_2023_PAIRS` / `get_nrm_palette(n)` |
+| 2 亚群 + 1 对照（清新绿粉灰 + 显著性渐变） | **Cell 2026 柔绿–樱粉–灰** | `get_cell2026_pair()` / `get_cell2026_*_sig_cmap()` |
 | Fold-change（红蓝语义） | RdBu_r | `cmap='RdBu_r', center=0` |
 | UMAP / 多 cluster | Nature AD2024 定性 | `qualitative_palette(n)` |
 | 分类计数条 | 顺序紫 | `NATURE_SEQ_PURPLE` |

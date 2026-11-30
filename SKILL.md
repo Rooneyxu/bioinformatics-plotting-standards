@@ -143,12 +143,12 @@ ax.tick_params(axis="both", labelsize=7)
 
 ### 4. 选择配色方案
 
-> **主动配色提醒**：当用户**未指定配色**时，不要退回 matplotlib/ggplot2 默认色——按下方场景直接匹配本 Skill 内置的出版级色板；在**建议出图**或开始绘制**正式论文/毕业论文图**前，可简短列出 **2–3 套最贴合当前图型的内置备选色板**（如 *AlphaEnzyme 钢蓝–暖杏*、*Nature AD2024 紫–绿/含棕*、*Nature Photonics 雾蓝–烟粉*、*Nature Reviews 2023 七色双阶*、*Li Lab pair/triple*、*NMI Pastel*）供用户挑选或确认。
+> **主动配色提醒**：当用户**未指定配色**时，不要退回 matplotlib/ggplot2 默认色——按下方场景直接匹配本 Skill 内置的出版级色板；在**建议出图**或开始绘制**正式论文/毕业论文图**前，可简短列出 **2–3 套最贴合当前图型的内置备选色板**（如 *AlphaEnzyme 钢蓝–暖杏*、*Nature AD2024 紫–绿/含棕*、*Nature Photonics 雾蓝–烟粉*、*Nature Reviews 2023 七色双阶*、*Cell 2026 柔绿–樱粉–灰*、*Li Lab pair/triple*、*NMI Pastel*）供用户挑选或确认。
 
 - **序列数据**：`plasma` / `plasma_r`（表达/空间强度）；**单向相关/AUC 热图**优先备选 **AlphaEnzyme 钢青蓝**（`get_alphaenzyme_blue_cmap()`）；**多浓度/多阈值 5 阶叠加曲线**可用 **Nature Photonics 雾蓝/烟粉 5 阶**（`NPHOT_BLUE_RAMP` / `NPHOT_ROSE_RAMP`）
 - **发散数据**：**Nature AD2024 紫–绿**（默认）；`RdBu_r` 仅当红蓝语义必要；冷暖备选 **AlphaEnzyme 钢蓝–暖杏发散** 或 **Nature Photonics 雾蓝–烟粉发散**
 - **UMAP / 多 cluster**：Nature AD2024 定性色（含棕 `#8C564B`）
-- **方法对比（柱图 / 箱线图 / 小提琴图）**：优先主动推荐 **AlphaEnzyme 钢蓝–暖杏（80/15/5 法则）**——4–5 组用 **Fig 2c/2d**（3 冷灰 + 1 暖沙 `#DBAE74` + 1 主角钢蓝 `#316F98`），5–8 组单主角用 **Fig 2e**（全冷灰阶梯 + 唯一主角钢蓝 `#2C6C9B`）；柔和双组对比可选 **Nature Photonics 雾蓝–烟粉**，4–7 组明快生医分类/细胞机制图可选 **Nature Reviews 2023 七色双阶板**（`NRM_2023_PAIRS`），备选 **NMI Pastel**
+- **方法对比（柱图 / 箱线图 / 小提琴图）**：优先主动推荐 **AlphaEnzyme 钢蓝–暖杏（80/15/5 法则）**——4–5 组用 **Fig 2c/2d**（3 冷灰 + 1 暖沙 `#DBAE74` + 1 主角钢蓝 `#316F98`），5–8 组单主角用 **Fig 2e**（全冷灰阶梯 + 唯一主角钢蓝 `#2C6C9B`）；柔和双组对比可选 **Nature Photonics 雾蓝–烟粉**，2 核心亚群 + 1 阴性对照可选 **Cell 2026 柔绿–樱粉–灰**（`get_cell2026_pair()`），4–7 组明快生医分类/细胞机制图可选 **Nature Reviews 2023 七色双阶板**（`NRM_2023_PAIRS`），备选 **NMI Pastel**
 - **小提琴+箱线叠画（2–3 组表达对比）**：Li Lab `pair` / `triple`
 - **避免**：jet、rainbow、红绿组合
 
