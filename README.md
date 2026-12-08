@@ -2,7 +2,7 @@
 
 面向 **生物信息学与计算方法学单图、简单多 panel（2–4）与 SVG 科研示意图素材** 的出版与学位论文级绘图 Agent Skill，适用于 Cursor、Claude Code、Codex 等支持 `SKILL.md` 的 Agent 环境。
 
-涵盖常规生信图（火山图、热图、UMAP/t-SNE、violin、dotplot、spatial、Manhattan）以及 **21 类高信息密度进阶图型**（云雨图、配对哑铃图、山脊图、排序棒棒糖图、异构混合相关矩阵、Funkyheatmap、UpSet、桑基冲积图、SHAP 蜂群图、分面降噪堆叠组成图、发散着色 Hub 模块网络图，以及 *AlphaEnzyme* 风格的热图+箱线+胜率三联图、配对差值森林图、四象限 OOD 分层图、瀑布图+内嵌表等）。
+涵盖常规生信图（火山图、热图、UMAP/t-SNE、violin、dotplot、spatial、Manhattan）以及 **22 类高信息密度进阶图型**（云雨图、配对哑铃图、山脊图、排序棒棒糖图、异构混合相关矩阵、Funkyheatmap、UpSet、桑基冲积图、SHAP 蜂群图、分面降噪堆叠组成图、发散着色 Hub 模块网络图、环形聚类多轨热图，以及 *AlphaEnzyme* 风格的热图+箱线+胜率三联图、配对差值森林图、四象限 OOD 分层图、瀑布图+内嵌表等）。
 
 ---
 
@@ -20,11 +20,11 @@
 
 ## 核心特性
 
-1. **21 类高表现力图型智能选型**（`references/chart-selection.md`）
+1. **22 类高表现力图型智能选型**（`references/chart-selection.md`）
    - 融合 [From Data to Viz](https://www.data-to-viz.com/) 数据形态决策树与 *Nature Methods* / *AlphaEnzyme* 实战范式；当用户未锁死基础图型时，主动匹配信息密度更高的可视化，告别一味画普通箱线图和色块热图。
 2. **多套出版级即用色板（Python 模块化封装）**
    - **`scripts/alphaenzyme_colors.py`**：80% 钢青蓝 + 15% 暖杏沙 + 5% 焦糖橙法则，内置 Fig 2c/2d（4–5 方法柱/箱/小提琴）、Fig 2e（全冷灰阶梯 + 唯一主角钢蓝）、Fig 3f 单向钢青蓝热图色带；
-   - **`scripts/journal_palettes.py`**：*Nature Photonics* 2026 雾蓝–烟粉双 5 阶渐变（`#B6CAE7` / `#E7CACC`）、*Nature Reviews Microbiology* 2023 生医机制 7 色双阶板，以及 *Cell* 2026（Klobučar 等）柔草绿–樱花粉–暖灰三组对比板（含色盲增强版与显著性单向色带）；
+   - **`scripts/journal_palettes.py`**：*Nature 2025*（Schaffer 等）树莓洋红–深石油蓝（`#C31A7D` / `#234E65`，高级色盲安全红蓝替代）、*Nature Photonics* 2026 雾蓝–烟粉双 5 阶渐变（`#B6CAE7` / `#E7CACC`）、*Nature Reviews Microbiology* 2023 生医机制 7 色双阶板，以及 *Cell* 2026（Klobučar 等）柔草绿–樱花粉–暖灰三组对比板；
    - **`scripts/nature_ad2024_colors.py`**：Nature AD2024 紫–绿发散热图、顺序紫、含棕色系的 11 色 UMAP 定性板；
    - **`scripts/violin_boxplot.py`** & **`NMI Pastel`**：Li Lab `pair`/`triple` 叠画配色与低饱和方法族色板。
 3. **三档排版与导出策略 + 自动质检**（`references/export-policy.md`、`references/thesis-format.md`）
@@ -42,7 +42,7 @@
 
 | 任务需求 | 推荐工具 / Skill | 说明 |
 |------|------|------|
-| 单张生信数据图、简单 2–4 panel 组合 | **本 Skill** | Python（默认）/ R 双后端，含 21 类图型选型与 `qc.py` |
+| 单张生信数据图、简单 2–4 panel 组合 | **本 Skill** | Python（默认）/ R 双后端，含 22 类图型选型与 `qc.py` |
 | 复杂投稿多面板大组图、Hero Panel、对齐与碰撞审计 | [`nature-figure`](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-figure) | 完整 Figure Contract、1.5 pt 轴框对齐门、PDF 碰撞检测 |
 | **可编辑矢量模型架构图 / 方法总览图 / 数据清洗流程图（SVG/PDF/PPTX）** | [**`FigGenie-paper-diagram-skill`**](https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill) + 本 Skill `svg-schematic-style.md` & `fetch_icon.py` | **强烈推荐组合**：`FigGenie` 负责 3,600+ 顶会布局范例、真实字宽测量、无头浏览器几何 Lint 与原生 PPTX 导出；本 Skill 提供 AlphaEnzyme 视觉规范与 Lucide/Bioicons 图标库 |
 | 强艺术化生物机制插画 / 概念图形摘要灵感 | Agent 的 **GenerateImage** | 适合立体细胞/器官草图或概念海报，不用于定量数据图 |
@@ -122,10 +122,10 @@ pip install matplotlib seaborn pillow pandas numpy pymupdf lxml adjustText
 
 ```text
 bioinformatics-plotting-standards/
-├── SKILL.md                     # Agent 主规范（含触发描述、21 类图型选型门与三档排版路由）
+├── SKILL.md                     # Agent 主规范（含触发描述、22 类图型选型门与三档排版路由）
 ├── references/                  # 模块化参考文档
 │   ├── thesis-format.md         # 学位论文扁平 7.5pt 统一字号、大写 A/B/C/D 与细节规范
-│   ├── chart-selection.md       # 21 类进阶生信与方法学图型选型指南（含 AlphaEnzyme 6 类组合图、堆叠组成与 Hub 网络）
+│   ├── chart-selection.md       # 22 类进阶生信与方法学图型选型指南（含 AlphaEnzyme 组合图、堆叠组成、Hub 网络与环形聚类热图）
 │   ├── svg-schematic-style.md   # SVG 模型/流程示意图规范（AlphaEnzyme Fig 1c/2b）与图标库用法
 │   ├── color_schemes.md         # AlphaEnzyme 钢蓝–暖杏 / Nature AD2024 / Li Lab / NMI Pastel 色板
 │   ├── export-policy.md         # thesis / publication / communication 三档导出策略
@@ -138,7 +138,7 @@ bioinformatics-plotting-standards/
 ├── scripts/
 │   ├── thesis_style.py          # 学位论文扁平 7.5pt 样式、大写面板字母与斜体 p 辅助模块
 │   ├── alphaenzyme_colors.py    # AlphaEnzyme 钢蓝–暖杏色板（80/15/5 & Fig 2c/2d/2e）
-│   ├── journal_palettes.py      # Nature Photonics 雾蓝烟粉、Nature Reviews 七色双阶、Cell 2026 柔绿樱粉灰
+│   ├── journal_palettes.py      # Nature 2025 洋红石油蓝(红蓝替代)、Nature Photonics 雾蓝烟粉、Nature Reviews 七色、Cell 2026 绿粉灰
 │   ├── fetch_icon.py            # Iconify & Bioicons (含 Servier) SVG 检索/清洗/改色/内联工具
 │   ├── qc.py                    # 出图后 DPI / 格式 / PDF 字号(<=10.5pt) / 面板字母一致性检查
 │   ├── violin_boxplot.py        # Li Lab 小提琴+箱线

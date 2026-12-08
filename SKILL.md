@@ -42,7 +42,7 @@ description: "生物信息学出版与学位论文级数据可视化：火山图
 |---|---|---|
 | seaborn + matplotlib | 主要绘图库 | 默认 `ticks` 主题；含 `PairGrid`/`JointGrid`/极坐标/GridSpec |
 | adjustText | 标签防重叠 | 火山图、散点、帕累托图基因/方法标注 |
-| upsetplot / shap / pycirclize | 进阶专项图（按需） | 多集合 UpSet、SHAP 蜂群图、弦图 |
+| upsetplot / shap / pycirclize | 进阶专项图（按需） | 多集合 UpSet、SHAP 蜂群图、弦图、环形聚类热图 |
 | plotnine | 可选 | ggplot2 风格语法 |
 
 ### R
@@ -52,7 +52,7 @@ description: "生物信息学出版与学位论文级数据可视化：火山图
 | ggplot2 + ggprism | 主绘图与学术主题 | |
 | ComplexHeatmap / funkyheatmap | 热图与综合评测表 | 复杂注释热图 / 方法学多指标多几何编码总表 |
 | ggdist / ggridges | 分布与梯度 | 云雨图（Raincloud）/ 山脊图（Ridgeline） |
-| ggalluvial / ComplexUpset / circlize | 流向、集合与网络 | 桑基冲积图、≥4 组交集 UpSet、弦图 |
+| ggalluvial / ComplexUpset / circlize | 流向、集合与网络 | 桑基冲积图、≥4 组交集 UpSet、弦图、环形聚类热图 |
 | GGally / corrplot | 多变量相关 | 异构混合相关矩阵（Correlogram） |
 | ggrepel | 标签防重叠 | 等同 adjustText |
 | patchwork | 子图拼接 | 简单 2–4 panel 数据图组合 |
@@ -87,6 +87,7 @@ description: "生物信息学出版与学位论文级数据可视化：火山图
 | 聚类簇对应、标签重分配、跨层生物学映射 | **冲积图 / 桑基图（Alluvial / Sankey）**；对称共定位用 **弦图（Chord）** | 混淆矩阵色块 |
 | 多条件/多样本相对组成比例（细胞类型/亚细胞/菌群占比） | **分面 100% 堆叠组成条形图 + 降噪灰阶**（Other/Unclassified 置灰，仅核心类着色） | 杂乱彩虹堆叠柱 / 多张饼图 |
 | 共现/互作模块与核心 Hub 节点（6–20 节点） | **发散着色共现网络图 + Hub 粗黑框 + 模块半透明光晕**（节点色=效应量，边宽=`\|rho\|`） | 纯色圆点毛线球网络 |
+| 行极多列少（50–250 实体 × 4–10 特征）+ 多轨注释聚类 | **环形聚类多轨热图（Circular Clustered Heatmap）**（内圈分色树 + 顶部轨道名豁口 + 外圈标红靶点） | 又细又长的矩形面条热图 |
 | 机器学习/多模态特征重要性与正负作用方向 | **SHAP 蜂群图（Beeswarm Plot）** | 平均值特征重要性柱图 |
 
 3. **确定目标档位（Format Tier）**：按 [export-policy.md](references/export-policy.md) 路由：
@@ -143,10 +144,10 @@ ax.tick_params(axis="both", labelsize=7)
 
 ### 4. 选择配色方案
 
-> **主动配色提醒**：当用户**未指定配色**时，不要退回 matplotlib/ggplot2 默认色——按下方场景直接匹配本 Skill 内置的出版级色板；在**建议出图**或开始绘制**正式论文/毕业论文图**前，可简短列出 **2–3 套最贴合当前图型的内置备选色板**（如 *AlphaEnzyme 钢蓝–暖杏*、*Nature AD2024 紫–绿/含棕*、*Nature Photonics 雾蓝–烟粉*、*Nature Reviews 2023 七色双阶*、*Cell 2026 柔绿–樱粉–灰*、*Li Lab pair/triple*、*NMI Pastel*）供用户挑选或确认。
+> **主动配色提醒**：当用户**未指定配色**时，不要退回 matplotlib/ggplot2 默认色——按下方场景直接匹配本 Skill 内置的出版级色板；在**建议出图**或开始绘制**正式论文/毕业论文图**前，可简短列出 **2–3 套最贴合当前图型的内置备选色板**（如 *AlphaEnzyme 钢蓝–暖杏*、*Nature 2025 树莓洋红–深石油蓝*、*Nature AD2024 紫–绿/含棕*、*Nature Photonics 雾蓝–烟粉*、*Nature Reviews 2023 七色双阶*、*Cell 2026 柔绿–樱粉–灰*、*Li Lab pair/triple*、*NMI Pastel*）供用户挑选或确认。
 
-- **序列数据**：`plasma` / `plasma_r`（表达/空间强度）；**单向相关/AUC 热图**优先备选 **AlphaEnzyme 钢青蓝**（`get_alphaenzyme_blue_cmap()`）；**多浓度/多阈值 5 阶叠加曲线**可用 **Nature Photonics 雾蓝/烟粉 5 阶**（`NPHOT_BLUE_RAMP` / `NPHOT_ROSE_RAMP`）
-- **发散数据**：**Nature AD2024 紫–绿**（默认）；`RdBu_r` 仅当红蓝语义必要；冷暖备选 **AlphaEnzyme 钢蓝–暖杏发散** 或 **Nature Photonics 雾蓝–烟粉发散**
+- **序列数据**：`plasma` / `plasma_r`（表达/空间强度）；**单向相关/AUC 热图**优先备选 **AlphaEnzyme 钢青蓝**（`get_alphaenzyme_blue_cmap()`）；**双单色拼轨热图**可用 **Nature 2025 树莓洋红 / 深石油蓝单向色带**；**多浓度/多阈值 5 阶叠加曲线**可用 **Nature Photonics 雾蓝/烟粉 5 阶**（`NPHOT_BLUE_RAMP` / `NPHOT_ROSE_RAMP`）
+- **发散数据 / 红蓝替代**：**Nature AD2024 紫–绿**（默认）；需要红蓝上下调语义（如火山图、Fold-change、双焦点对比）时**优先推荐 Nature 2025 树莓洋红–深石油蓝**（`#C31A7D` vs `#234E65`，`get_nature2025_diverging_cmap()`，比传统 `RdBu_r` 更高级且色盲安全）；冷暖备选 **AlphaEnzyme 钢蓝–暖杏发散** 或 **Nature Photonics 雾蓝–烟粉发散**
 - **UMAP / 多 cluster**：Nature AD2024 定性色（含棕 `#8C564B`）
 - **方法对比（柱图 / 箱线图 / 小提琴图）**：优先主动推荐 **AlphaEnzyme 钢蓝–暖杏（80/15/5 法则）**——4–5 组用 **Fig 2c/2d**（3 冷灰 + 1 暖沙 `#DBAE74` + 1 主角钢蓝 `#316F98`），5–8 组单主角用 **Fig 2e**（全冷灰阶梯 + 唯一主角钢蓝 `#2C6C9B`）；柔和双组对比可选 **Nature Photonics 雾蓝–烟粉**，2 核心亚群 + 1 阴性对照可选 **Cell 2026 柔绿–樱粉–灰**（`get_cell2026_pair()`），4–7 组明快生医分类/细胞机制图可选 **Nature Reviews 2023 七色双阶板**（`NRM_2023_PAIRS`），备选 **NMI Pastel**
 - **小提琴+箱线叠画（2–3 组表达对比）**：Li Lab `pair` / `triple`
@@ -332,7 +333,7 @@ ggsave("figure.svg", p, width = 4.20, height = 2.80, units = "in")
 |---|---|
 | [references/thesis-format.md](references/thesis-format.md) | **北大学位论文 1:1 版心宽度、扁平 7.5pt 统一字号与大写 A/B/C/D 规范（近期默认）** |
 | [references/when-to-plot.md](references/when-to-plot.md) | 何时出图、GenerateImage 路由、与 nature-figure 边界 |
-| [references/chart-selection.md](references/chart-selection.md) | **21 类进阶图型选型与避坑指南**（含云雨图、哑铃图、山脊图、异构相关矩阵、Funkyheatmap、UpSet、桑基图、SHAP、AlphaEnzyme 6 类组合图，以及降噪堆叠组成图与 Hub 模块网络图） |
+| [references/chart-selection.md](references/chart-selection.md) | **22 类进阶图型选型与避坑指南**（含云雨图、哑铃图、山脊图、异构相关矩阵、Funkyheatmap、UpSet、桑基图、SHAP、AlphaEnzyme 6 类组合图、降噪堆叠组成图、Hub 模块网络图与环形聚类多轨热图） |
 | [references/svg-schematic-style.md](references/svg-schematic-style.md) | **SVG 模型架构图与数据流程示意图风格指南 + 图标库工具**（AlphaEnzyme Fig 1c/2b 风格 + `scripts/fetch_icon.py` 调用 Iconify/Bioicons） |
 | [references/backend-selection.md](references/backend-selection.md) | Python/R 门禁与互斥规则 |
 | [references/export-policy.md](references/export-policy.md) | `thesis` / `publication` / `communication` 三档分层导出 |

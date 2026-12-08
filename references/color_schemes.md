@@ -229,8 +229,8 @@ ggplot(df, aes(x = gene, y = expression, fill = group)) +
 | **5–8 组方法学 Benchmark 柱图 / 箱线图（极简克制）** | **AlphaEnzyme Fig 2e（全冷灰渐变阶梯 + 唯一主角钢蓝 `#2C6C9B`）** 或 NMI Pastel |
 | **UMAP / 多细胞亚群（含棕）** | **Nature AD2024 定性色** `qualitative_palette()` |
 | 连续表达/强度 | plasma / viridis；**分类计数条**用顺序紫 `NATURE_SEQ_PURPLE`；**单向相关性/AUC 热图**可用 **AlphaEnzyme 钢青蓝 `get_alphaenzyme_blue_cmap()`** |
-| z-score / 相关 / 连续表型 | **Nature 紫–绿发散**（默认）；`RdBu_r` 仅当红蓝语义必要；冷暖高级替代可用 **AlphaEnzyme 钢蓝–暖杏发散** |
-| 火山 fold-change 热图 | `RdBu_r` 或 Nature 紫–绿（与全文统一即可） |
+| z-score / 相关 / 连续表型 | **Nature 紫–绿发散**（默认）；需红蓝语义优先用 **Nature 2025 树莓洋红–深石油蓝发散**（`get_nature2025_diverging_cmap()`）或 `RdBu_r`；冷暖备选 **AlphaEnzyme 钢蓝–暖杏发散** |
+| 火山图 / 双焦点高亮（全局 vs 特异） | **Nature 2025 树莓洋红 `#C31A7D` vs 深石油蓝 `#234E65`**（配浅冷灰 `#CFD1D0` / 柔樱粉 `#EDB1BC` 背景），比传统红蓝更高级且色盲安全 |
 
 ---
 
@@ -357,6 +357,36 @@ from scripts.journal_palettes import (
 
 pal = get_cell2026_pair(safe=True)  # 传 safe=False 取 Cell 2026 原图马卡龙色
 colors = [pal["gray_main"], pal["green_main"], pal["pink_main"]]
+```
+
+---
+
+## Nature 2025 树莓洋红–深石油蓝（红蓝高级替代 & 双焦点聚焦）
+
+源自 Schaffer et al., *Nature* 2025（*Multimodal cell maps as a foundation for structural and functional genomics*），直接提取自原版 PDF 矢量流，封装于 `scripts/journal_palettes.py`。用**树莓洋红 `#C31A7D`** 替代刺眼正红、用**深石油蓝 `#234E65`** 替代普通蓝，视觉张力与高级感俱佳，且经实测**灰度明度差与红绿色盲区分度均极高**。
+
+| 语义角色 | 核心 Hex | 配套单向色带 | 典型场景 |
+|---|---|---|---|
+| **主焦点 1 / 上调 / 全局共性** | `#C31A7D`（树莓洋红） | `#FFFFFF → #F3DDE3 → #F1C6D5 → #EF93B5 → #EA609A → #C31A7D` | 火山图上调点、瀑布图显著条、双轨热图上半区、层级树共性节点 |
+| **同系次级背景（非显著长尾）** | `#EDB1BC`（柔浅樱粉） | — | 与 `#C31A7D` 形成强明度差，铺垫瀑布图/排名图非显著背景 |
+| **主焦点 2 / 下调 / 组织特异** | `#234E65`（深石油蓝） | `#FFFFFF → #EEF0F1 → #CDD7DD → #A3B8C1 → #7997A7 → #426A7F → #234E65` | 火山图下调点、双轨热图下半区、层级树特异节点 |
+| **中性降噪灰阶** | `#CFD1D0` / `#7C7E80` | — | 非显著散点、层级树背景节点、Inset 对照柱 |
+
+```python
+from scripts.journal_palettes import (
+    NATURE2025_MAGENTA_PETROL,
+    get_nature2025_diverging_cmap,
+    get_nature2025_magenta_cmap,
+    get_nature2025_petrol_cmap,
+)
+
+# 1) 替代传统 RdBu_r 画发散热图 / 相关性矩阵
+sns.heatmap(zscore_df, cmap=get_nature2025_diverging_cmap(), center=0, vmin=-2, vmax=2)
+
+# 2) 火山图 / 上下调双焦点着色（替代传统红蓝）
+up_c   = NATURE2025_MAGENTA_PETROL["magenta_main"]  # #C31A7D
+down_c = NATURE2025_MAGENTA_PETROL["petrol_main"]   # #234E65
+ns_c   = NATURE2025_MAGENTA_PETROL["gray_light"]    # #CFD1D0
 ```
 
 ---
@@ -658,7 +688,8 @@ def simulate_colorblind(rgb, cvd_type='deuteranomaly'):
 | 成对多梯度曲线 / 低饱和蓝粉对比 | **Nature Photonics 2026 雾蓝–烟粉** | `NPHOT_BLUE_RAMP` / `NPHOT_ROSE_RAMP` / `get_nphot_diverging_cmap()` |
 | 4–7 组通透分类 / 细胞机制双阶填色 | **Nature Reviews 2023 七色双阶** | `NRM_2023_PAIRS` / `get_nrm_palette(n)` |
 | 2 亚群 + 1 对照（清新绿粉灰 + 显著性渐变） | **Cell 2026 柔绿–樱粉–灰** | `get_cell2026_pair()` / `get_cell2026_*_sig_cmap()` |
-| Fold-change（红蓝语义） | RdBu_r | `cmap='RdBu_r', center=0` |
+| 火山图 / 红蓝发散高级替代 / 双轨聚焦 | **Nature 2025 树莓洋红–深石油蓝** | `NATURE2025_MAGENTA_PETROL` / `get_nature2025_diverging_cmap()` |
+| Fold-change（传统红蓝） | RdBu_r | `cmap='RdBu_r', center=0` |
 | UMAP / 多 cluster | Nature AD2024 定性 | `qualitative_palette(n)` |
 | 分类计数条 | 顺序紫 | `NATURE_SEQ_PURPLE` |
 | 细胞类型（柔和） | Set2 | `sns.color_palette("Set2")` |

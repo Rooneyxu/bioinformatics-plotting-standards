@@ -2,13 +2,15 @@
 """
 顶刊精选扩展配色模块（Journal Palettes）。
 
-收录三套高颜值顶刊配色，与 `nature_ad2024_colors.py`、`alphaenzyme_colors.py` 互补：
+收录四套高颜值顶刊配色，与 `nature_ad2024_colors.py`、`alphaenzyme_colors.py` 互补：
 1. Nature Photonics 2026 雾蓝–烟粉双色阶（Yang et al., Nature Photonics 2026, 20(2): 232–240）
    —— 极简低饱和灰蓝与烟粉双 5 阶渐变，适合成对对比、浓度/梯度叠加密度图、双轴对比柱图。
 2. Nature Reviews Microbiology 2023 生医机制 7 色双阶板（Nature Reviews Microbiology, 2023）
    —— 每色自带「主色/描边 + 浅色填充」成对配色，专为细胞/亚细胞通路机制 SVG 与 4–7 组柔和分类图设计。
 3. Cell 2026 柔草绿–樱花粉–暖灰三组对比板（Klobučar et al., Cell 2026, Fig. 5）
    —— 两组核心亚群（如 C-rich vs A/U-rich）+ 1 组阴性对照灰，含原版马卡龙色与色盲/灰度增强版，以及「灰 → 绿/粉」显著性单向色带。
+4. Nature 2025 树莓洋红–深石油蓝（Schaffer et al., Nature 2025）
+   —— 高级且色盲安全的「红蓝替代」双焦点色板（`#C31A7D` vs `#234E65` + 柔樱粉背景 `#EDB1BC` + 冷灰骨架 `#CFD1D0`），适合火山图、发散热图、双单色拼轨热图与层级网络聚焦。
 """
 
 from __future__ import annotations
@@ -167,3 +169,66 @@ def get_cell2026_pink_sig_cmap() -> mcolors.LinearSegmentedColormap:
             "cell2026_gray_pink", ["#EAEAEA", "#F4DCEC", "#E7A1C8", "#D66CA8"], N=256
         )
     return _CMAP_CELL26_PINK
+
+
+# =============================================================================
+# 4. Nature 2025 (Schaffer et al.) — 树莓洋红–深石油蓝（红蓝高级替代）
+# =============================================================================
+
+NATURE2025_MAGENTA_PETROL: dict[str, str] = {
+    "magenta_main": "#C31A7D",  # 主焦点 1 / 上调 / 全局共性（树莓洋红，替代刺眼正红）
+    "magenta_mid":  "#EA609A",  # 中阶洋红
+    "blush_bg":     "#EDB1BC",  # 同系次级背景（瀑布图非显著长尾裙摆）
+    "blush_pale":   "#F3DDE3",  # 极浅樱粉底
+    "petrol_main":  "#234E65",  # 主焦点 2 / 下调 / 组织特异（深石油蓝，替代普通蓝）
+    "petrol_mid":   "#426A7F",  # 中阶石油蓝
+    "petrol_light": "#A3B8C1",  # 浅灰蓝
+    "petrol_pale":  "#EEF0F1",  # 极浅冰灰蓝底
+    "gray_light":   "#CFD1D0",  # 背景骨架浅冷灰（层级树非显著节点）
+    "gray_mid":     "#C1C3C3",  # 常规中性灰
+    "gray_dark":    "#7C7E80",  # 炭灰（Inset 对照柱与辅助线）
+}
+
+NATURE2025_MAGENTA_RAMP: list[str] = [
+    "#FFFFFF", "#F3DDE3", "#F1C6D5", "#EF93B5", "#EA609A", "#C31A7D"
+]
+
+NATURE2025_PETROL_RAMP: list[str] = [
+    "#FFFFFF", "#EEF0F1", "#CDD7DD", "#A3B8C1", "#7997A7", "#426A7F", "#234E65"
+]
+
+_CMAP_N25_MAG: mcolors.LinearSegmentedColormap | None = None
+_CMAP_N25_PET: mcolors.LinearSegmentedColormap | None = None
+_CMAP_N25_DIV: mcolors.LinearSegmentedColormap | None = None
+
+
+def get_nature2025_magenta_cmap() -> mcolors.LinearSegmentedColormap:
+    """白 → 树莓洋红单向热图 colormap（适合全局共性/高频突变上半轨）。"""
+    global _CMAP_N25_MAG
+    if _CMAP_N25_MAG is None:
+        _CMAP_N25_MAG = mcolors.LinearSegmentedColormap.from_list(
+            "nature2025_raspberry_magenta", NATURE2025_MAGENTA_RAMP, N=256
+        )
+    return _CMAP_N25_MAG
+
+
+def get_nature2025_petrol_cmap() -> mcolors.LinearSegmentedColormap:
+    """白 → 深石油蓝单向热图 colormap（适合组织/亚型特异性下半轨）。"""
+    global _CMAP_N25_PET
+    if _CMAP_N25_PET is None:
+        _CMAP_N25_PET = mcolors.LinearSegmentedColormap.from_list(
+            "nature2025_petrol_navy", NATURE2025_PETROL_RAMP, N=256
+        )
+    return _CMAP_N25_PET
+
+
+def get_nature2025_diverging_cmap() -> mcolors.LinearSegmentedColormap:
+    """深石油蓝 (#234E65) ↔ 白 ↔ 树莓洋红 (#C31A7D) 发散 colormap（高级色盲安全红蓝替代）。"""
+    global _CMAP_N25_DIV
+    if _CMAP_N25_DIV is None:
+        _CMAP_N25_DIV = mcolors.LinearSegmentedColormap.from_list(
+            "nature2025_petrol_magenta_div",
+            ["#234E65", "#426A7F", "#A3B8C1", "#FFFFFF", "#EF93B5", "#EA609A", "#C31A7D"],
+            N=256,
+        )
+    return _CMAP_N25_DIV
